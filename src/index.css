@@ -1,0 +1,129 @@
+/* Global CSS for Kanz al-Ulūm (Standard LTR Layout & Modern English Typography) */
+:root {
+  --primary-emerald: #0F382C;
+  --accent-gold: #D4AF37;
+  --bg-cream: #FAF8F5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  direction: ltr;
+  font-family: "Outfit", "Inter", sans-serif;
+  background-color: #FAF8F5;
+  color: #1F2937;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Force standard LTR left-aligned typing for all input fields, textareas, and buttons */
+input, textarea, select, button {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: "Outfit", "Inter", sans-serif !important;
+}
+
+/* Scope Arabic fonts specifically to Arabic Kitab contents */
+.arabic-text-content {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 56, 44, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: #195242;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Islamic Geometric Background Accent Pattern */
+.islamic-bg-pattern {
+  background-color: #0F382C;
+  background-image: radial-gradient(#D4AF37 0.75px, transparent 0.75px), radial-gradient(#D4AF37 0.75px, #0F382C 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  opacity: 0.95;
+}
+
+.islamic-card-header {
+  position: relative;
+}
+.islamic-card-header::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #D4AF37 0%, transparent 100%);
+  margin-top: 6px;
+  border-radius: 2px;
+}
+
+/* Reading Mode Custom Width & Typography */
+.reading-content-area {
+  max-width: 840px;
+  margin: 0 auto;
+  line-height: 2;
+  letter-spacing: 0.2px;
+}
+
+.reading-content-area p {
+  margin-bottom: 1.5rem;
+  font-size: 1.15rem;
+}
+
+.reading-content-area h1,
+.reading-content-area h2,
+.reading-content-area h3,
+.reading-content-area h4 {
+  color: #0F382C;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-family: "Amiri", serif;
+}
+
+/* Responsive Images in Reading Page */
+.reading-image-block {
+  margin: 2rem 0;
+  text-align: center;
+}
+.reading-image-block img {
+  max-width: 100%;
+  max-height: 550px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.reading-image-block img:hover {
+  transform: scale(1.015);
+}
+
+.image-caption {
+  font-size: 0.92rem;
+  color: #4B5563;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Modern Audio Player Container */
+.audio-player-container {
+  background: rgba(15, 56, 44, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 2rem 0;
+}
