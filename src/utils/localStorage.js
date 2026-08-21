@@ -1,5 +1,5 @@
-// LocalStorage helper for persistence in Kanz al-Ulūm
-import { INITIAL_BOOKS, INITIAL_CHAPTERS, INITIAL_TOPICS, INITIAL_CATEGORIES } from '../api/mockData';
+// LocalStorage helper for persistence in Kanz al-Ulūm with Quota Safety
+import { INITIAL_CATEGORIES } from '../api/mockData';
 
 const KEYS = {
   BOOKS: 'kanz_books',
@@ -80,7 +80,20 @@ export const setStoredItem = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (err) {
-    console.error(`Error writing ${key} to LocalStorage:`, err);
+    console.warn(`LocalStorage write warning for ${key}:`, err);
+
+    // Automatic quota recovery: clear temporary reading history to free up space
+    if (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014) {
+      try {
+        console.warn('Attempting local storage quota recovery by clearing recent history...');
+        localStorage.removeItem(KEYS.READING_HISTORY);
+        localStorage.setItem(key, JSON.stringify(value));
+        return;
+      } catch (retryErr) {
+        throw new Error('Browser LocalStorage quota exceeded (5MB limit). Please use external URL links for images/audio or connect a backend database.');
+      }
+    }
+    throw err;
   }
 };
 
